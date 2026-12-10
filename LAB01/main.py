@@ -41,7 +41,8 @@ def fetch_restaurant_data(restaurant_name: str) -> Dict[str, List[str]]:
     restaurant_reviews = {}
     original_names = {}
 
-    with open('/home/suncell13/Documents/LLM-Lab1/restaurant-data.txt', 'r') as file:
+    data_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'restaurant-data.txt')
+    with open(data_path, 'r') as file:
         for line in file:
             name, review = line.split('. ', 1)
             name = name.strip()
@@ -55,7 +56,6 @@ def fetch_restaurant_data(restaurant_name: str) -> Dict[str, List[str]]:
     true_name = original_names.get(normalized_input_name, restaurant_name)
     return {true_name: restaurant_reviews.get(normalized_input_name, [])}
 
-fetch_restaurant_data("Taco bell")
 
 def calculate_overall_score(restaurant_name: str, food_scores: List[int], customer_service_scores: List[int]) -> Dict[str, float]:
     if len(food_scores) != len(customer_service_scores):
@@ -189,5 +189,4 @@ def main(user_query: str):
 # DO NOT modify this code below.
 if __name__ == "__main__":
     assert len(sys.argv) > 1, "Please ensure you include a query for some restaurant when executing main."
-    #main(sys.argv[1])
-    main("What is the overall score for Taco Bell?")
+    main(sys.argv[1])
